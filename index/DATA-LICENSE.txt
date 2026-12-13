@@ -1,0 +1,19 @@
+Data license: CC BY 4.0 — reuse with attribution to AnswerLens
+
+Applies to the CSV files in this directory:
+  industrial-fasteners-2026-12-13.csv
+  packaging-supplies-2026-12-13.csv
+  commercial-kitchen-equipment-2026-12-13.csv
+
+You may copy, redistribute and adapt the data, including commercially, as long
+as you give appropriate credit to AnswerLens and indicate if changes were made.
+
+Attribution example:
+  Source: AnswerLens, "Measurement index: AI answers by category", 13 December 2026,
+  https://aialls-netizen.github.io/answerlens-site/index/ (CC BY 4.0)
+
+The license does not cover the AnswerLens name or logo, which remain trademarks.
+Data was recorded from public AI answers; quoted answer excerpts are short
+(<300 characters) and included for verification.
+
+License text: https://creativecommons.org/licenses/by/4.0/
