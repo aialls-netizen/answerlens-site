@@ -89,6 +89,10 @@ td .more{color:var(--muted);font-size:13px;white-space:nowrap}
 .copybtn{appearance:none;border:1px solid #c9ced6;background:#fff;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:0;text-transform:none}
 .copybtn:hover{border-color:var(--accent);color:var(--accent)}
 .fine{font-size:13.5px;color:var(--muted)}
+.license{font-size:14px;color:var(--muted);background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:10px 14px;margin:18px 0}
+.license a{color:var(--accent)}
+.author{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:30px 0 0}
+.lang{font-size:14px;color:var(--muted);margin:0 0 4px}
 footer.site{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 50px;font-size:13.5px;color:var(--muted)}
 footer.site a{color:var(--muted);text-decoration:none;margin-right:18px}
 footer.site a:hover{color:var(--accent)}
@@ -160,6 +164,7 @@ footer.site .copy{margin:12px 0 0}
 <h1>What AI answers say, category by category</h1>
 <p class="deck">Every category we have measured, with the date, the sample size, the engine and the names that came back. Small samples on purpose: this is a record, not a survey.</p>
 <p class="byline">Last updated 2026-12-13 &middot; 3 categories &middot; 18 answers &middot; Gemini only in this batch</p>
+<p class="lang">Also in Chinese: <a href="zh/">读中文版</a> &middot; <a href="data-dictionary/">Data dictionary</a></p>
 
 <div class="keynums">
   <div class="kn"><div class="v">3</div><div class="l">categories measured</div></div>
@@ -207,6 +212,8 @@ footer.site .copy{margin:12px 0 0}
 
 <p class="fine">Categories: Commercial kitchen equipment, Industrial fasteners &amp; hardware, Packaging &amp; labels. &ldquo;Top names&rdquo; are the brand placed first in each answer; three are shown here and the rest are on the category page. In this batch no name appears in more than one answer, so there is no ranking to show. &ldquo;Chinese brands&rdquo; counts answers where a Chinese brand reached the top three. Citation URLs were not readable in guest mode for 18 of 18 answers — the interface showed site names as cards without links — so citation domains are not captured in this batch.</p>
 
+<p class="license">Data license: CC BY 4.0 — reuse with attribution to AnswerLens. <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">License text</a></p>
+
 <h2>How to read this table</h2>
 <ul>
   <li><strong>Questions and answers are different numbers.</strong> Each question was asked once to the engine in the batch. A category with 6 questions and one engine has 6 answers.</li>
@@ -228,6 +235,8 @@ footer.site .copy{margin:12px 0 0}
 
 <p class="fine">Published notes that use this method: <a href="../research/2026-12-13-charging-accessories-ai-answers.html">30 AI answers, zero mentions</a> &middot; <a href="../research/2026-12-13-ai-sourcing-answers.html">Ask AI for a supplier and it names whoever can be called today</a>.</p>
 
+<p class="author">Written and measured by AnswerLens.</p><!-- author slot: set AUTHOR["name"] (and AUTHOR["url"]) in scripts/build-index.py; template at content/author-page-template.html -->
+
 
 <section class="citebox" aria-labelledby="cite-index">
   <h2 id="cite-index">How to cite this</h2>
@@ -246,7 +255,8 @@ footer.site .copy{margin:12px 0 0}
   month        = dec,
   day          = {13},
   howpublished = {\url{https://aialls-netizen.github.io/answerlens-site/index/}},
-  note         = {3 categories, 18 answers, recorded 2026-12-13; single sample, not a census}
+  note         = {3 categories, 18 answers, recorded 2026-12-13; single sample, not a census},
+  % doi        = {TBD - to be registered}
 }</pre>
   </div>
   <p class="fine">If you quote the numbers, quote the date, the measurement conditions and the sample size with them. These pages record single samples, not censuses.</p>
