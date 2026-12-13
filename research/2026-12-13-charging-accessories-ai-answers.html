@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>30 AI Answers, Two Engines, Zero Mentions — AnswerLens</title>
+<meta name="description" content="What ChatGPT and Gemini cited when we asked 15 buyer questions about charging accessories: 30 answers, 90 brand mentions, 10 retail-page citations, and zero citations to the brand's own site. A single-day sample from a US IP, 13 December 2026.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aialls-netizen.github.io/answerlens-site/research/2026-12-13-charging-accessories-ai-sources">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AnswerLens">
+<meta property="og:title" content="30 AI Answers, Two Engines, Zero Mentions">
+<meta property="og:description" content="What ChatGPT and Gemini cited when we asked 15 buyer questions about charging accessories. A single-day sample: Anker 10/30, UGREEN 7/30, Belkin 6/30, the measured brand 0/30.">
+<meta property="og:url" content="https://aialls-netizen.github.io/answerlens-site/research/2026-12-13-charging-accessories-ai-sources">
+<meta property="og:image" content="https://aialls-netizen.github.io/answerlens-site/research/og-2026-12-13-charging-accessories.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="30 AI answers. Two engines. Zero mentions. Anker 10 of 30, 10 retail citations, 0 own-site citations.">
+<meta property="article:published_time" content="2026-12-13">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aialls-netizen.github.io/answerlens-site/research/og-2026-12-13-charging-accessories.png">
+<meta name="twitter:title" content="30 AI Answers, Two Engines, Zero Mentions">
+<meta name="twitter:description" content="What ChatGPT and Gemini cited when we asked 15 buyer questions about charging accessories.">
+<style>
+:root{
+  color-scheme: only light;
+  --ink:#14161a; --body:#2b2f36; --muted:#5f6570; --line:#e2e5e9;
+  --bg:#ffffff; --soft:#f6f7f9; --accent:#1a4fd6; --warn-bg:#fff8ee; --warn-line:#d98a1a; --ok:#0f7a54;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;max-width:1080px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;font-size:17px}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
+header.top nav a:hover{color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.22}
+h1{font-size:clamp(30px,5vw,44px);margin:0 0 16px}
+h2{font-size:clamp(22px,3vw,28px);margin:38px 0 12px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 17px}
+strong{color:var(--ink)}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+.deck{font-size:clamp(17px,2.2vw,20px);color:#3c424c;margin:0 0 18px}
+.byline{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:8px}
+article{padding:44px 0 24px}
+.keynums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}
+@media(max-width:720px){.keynums{grid-template-columns:repeat(2,1fr)}}
+.kn{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 14px}
+.kn .v{font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.kn .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+figure{margin:26px 0 30px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 9px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #eef0f3;vertical-align:top}
+th{background:#fbfcfd;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.callout{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 20px;margin:24px 0;font-size:15.5px}
+.callout p:last-child{margin-bottom:0}
+.warn{background:var(--warn-bg);border:1px solid #f0d9b5;border-left:4px solid var(--warn-line);border-radius:0 10px 10px 0;padding:20px 22px;margin:30px 0}
+.warn h2{margin:0 0 8px;font-size:19px;color:#7a4a05}
+.warn p:last-child{margin-bottom:0}
+.method{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:30px 0;font-size:15px}
+.method h2{margin:0 0 10px;font-size:18px}
+.method ul{margin:0;padding-left:20px}
+.method li{margin:7px 0}
+.cta{background:#101828;color:#e7eaf0;border-radius:12px;padding:26px 24px;margin:36px 0 24px}
+.cta h2{color:#fff;margin:0 0 8px;font-size:22px}
+.cta p{color:#c3c9d6;margin:0 0 14px}
+.cta a.btn{display:inline-block;background:#fff;color:#101828;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px;font-size:15px}
+.cite{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:26px}
+.cite code{font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px;word-break:break-all}
+footer.site{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 50px;font-size:13.5px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:none;margin-right:16px}
+footer.site a:hover{color:var(--accent)}
+footer.site .copy{margin:12px 0 0}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "30 AI Answers, Two Engines, Zero Mentions",
+  "alternativeHeadline": "What ChatGPT and Gemini cited when we asked 15 buyer questions about charging accessories",
+  "description": "A single-day sample of 30 AI answers to 15 buyer-intent questions about consumer electronics accessories: brand presence, competitor frequency, and the cited sources behind the recommendations.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "image": "https://aialls-netizen.github.io/answerlens-site/research/og-2026-12-13-charging-accessories.png",
+  "author": {"@type": "Organization", "name": "AnswerLens", "url": "https://aialls-netizen.github.io/answerlens-site/"},
+  "publisher": {
+    "@type": "Organization",
+    "name": "AnswerLens",
+    "url": "https://aialls-netizen.github.io/answerlens-site/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://aialls-netizen.github.io/answerlens-site/research/2026-12-13-charging-accessories-ai-sources"
+  },
+  "about": ["AI search visibility", "ChatGPT", "Gemini", "consumer electronics accessories", "brand recommendations"]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://aialls-netizen.github.io/answerlens-site/">AnswerLens</a>
+    <nav aria-label="Main">
+      <a href="https://aialls-netizen.github.io/answerlens-site/#what-you-get">Audit</a>
+      <a href="mailto:hello@answerlens.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+
+<p class="kicker">Research note · AI search visibility</p>
+<h1>30 AI Answers, Two Engines, Zero Mentions</h1>
+<p class="deck">What ChatGPT and Gemini cited when we asked 15 buyer questions about charging accessories.</p>
+<p class="byline">AnswerLens · single-day sample · published <time datetime="2026-12-13">13 December 2026</time></p>
+
+<div class="keynums">
+  <div class="kn"><div class="v">0 / 30</div><div class="l">answers mentioning the measured brand</div></div>
+  <div class="kn"><div class="v">10 / 30</div><div class="l">answers naming Anker, the most-mentioned brand</div></div>
+  <div class="kn"><div class="v">10</div><div class="l">retail-page citations across the sample</div></div>
+  <div class="kn"><div class="v">0</div><div class="l">citations to the measured brand's own site</div></div>
+</div>
+
+<p>On 13 December 2026 we put 15 buyer-intent questions to two AI assistants — every question to both ChatGPT and Gemini, 30 answers in total — all of them real buyer language: a USB-C hub that won't overheat, a travel charger, a dashboard mount that survives potholes, a surge protector for expensive gear.</p>
+
+<p>We asked from a single US IP address in Missouri, in English, one new session per question, no follow-up prompts and no mention of any brand in the question. Each answer was recorded as it first appeared.</p>
+
+<p>We were testing one mid-size consumer electronics accessories brand. Across the 30 answers, it appeared <strong>zero times</strong> — not in a recommendation list, not in a passing sentence. In the same 30 answers, 90 brand-name mentions were recorded in total.</p>
+
+<p>The more useful finding is not that number. It is where the recommendations came from.</p>
+
+<h2>The same three names, over and over</h2>
+
+<figure>
+  <div class="tablewrap">
+    <table>
+      <caption>Brand mentions across 30 answers, 13 December 2026</caption>
+      <thead><tr><th>Brand</th><th class="num">Answers mentioning it</th><th class="num">Share of 30 answers</th></tr></thead>
+      <tbody>
+        <tr><td>Anker</td><td class="num">10</td><td class="num">33%</td></tr>
+        <tr><td>UGREEN</td><td class="num">7</td><td class="num">23%</td></tr>
+        <tr><td>Belkin</td><td class="num">6</td><td class="num">20%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<p>Those three accounted for 23 of the 90 recorded brand mentions — roughly a quarter of everything named in the sample. The rest was a long tail: CalDigit, Baseus, ESR, Soundcore, Logitech and others.</p>
+
+<p>Most answers were short: three to five names, usually with a one-line reason and often a price. No answer attempted a survey of the category. The same names kept landing on the list whether the question was about cables, chargers or docks.</p>
+
+<p>For a brand outside the list, the consequence is simple: the buyer emails four names, and nothing reaches the fifth — no visit, no impression, no analytics event.</p>
+
+<h2>Where the names came from: retail pages and reviews, not brand sites</h2>
+
+<p>We recorded the sources each answer cited, where the interface exposed a readable URL.</p>
+
+<figure>
+  <div class="tablewrap">
+    <table>
+      <caption>Readable citations by source type</caption>
+      <thead><tr><th>Source type</th><th class="num">Citations</th></tr></thead>
+      <tbody>
+        <tr><td>Retail product pages</td><td class="num">10</td></tr>
+        <tr><td>Review sites</td><td class="num">3</td></tr>
+        <tr><td>YouTube</td><td class="num">2</td></tr>
+        <tr><td>Reddit</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<p>The retail citations were specific: Walmart (3), Best Buy (3), Micro Center (2), Newegg (1), Staples (1). Review citations came from TechRadar, PCWorld and LensRumors. The Reddit citation came in the sourcing question, covered below.</p>
+
+<div class="callout">
+  <p><strong>In those 30 answers, the brand's own website was cited zero times.</strong> The same held in two lighting scans run that day: both corporate domains were cited zero times while the brands were being recommended by name.</p>
+</div>
+
+<p>Part of this is measurement error. Eight of the 30 answers cited nothing at all. Six more — all on the ChatGPT side — rendered citations as cards without a clickable URL, so those sources could not be counted. The table above describes the readable subset. It points in a direction; it is not an exact accounting of every source used.</p>
+
+<p>What the citations point at is how the answer was built. The assistant was not judging whether a product page was well optimised. It was reading pages that already argue about products: retailer listings with price, stock and reviews; review sites; videos; forums.</p>
+
+<h2>The counter-example: Chinese brands are recommended — when their products are discussed</h2>
+
+<p>The tempting headline is "Chinese brands are invisible to AI." The data does not support it.</p>
+
+<p>In the charging sample, the most-mentioned brand was Anker, a Chinese brand, in 10 of 30 answers — first in several, with model numbers and US prices.</p>
+
+<p>The lighting scans are more striking. Asked six buyer questions each, across both engines, <strong>Nitecore appeared in 7 of 12 answers (58%) and Fenix in 5 of 12 (42%)</strong>. The engines did not just know the brand names; they knew the SKUs:</p>
+
+<ul>
+  <li><em>"What's a good everyday carry flashlight…"</em> — Gemini put the <strong>Nitecore EDC29</strong> first. ChatGPT's first choice was the <strong>Fenix E28R V2.0</strong>, with two Nitecore models at second and third.</li>
+  <li><em>"Best rechargeable headlamp for night hiking…"</em> — Gemini ranked the <strong>Nitecore HC65 UHE</strong> first and the <strong>Fenix HM65R-T V2.0</strong> second. ChatGPT ranked the <strong>Fenix HM70R</strong> first.</li>
+  <li><em>"Best bike light for commuting at night…"</em> — ChatGPT put the <strong>Fenix BC25R</strong> first.</li>
+</ul>
+
+<p>Knowing model numbers, prices and the reason each one wins is not brand awareness. It is the residue of pages that discuss individual products. Both brands were recommended heavily; neither corporate site was cited once.</p>
+
+<p>So the split is not national. It is between brands whose products exist as discussed objects on third-party pages, and brands whose products exist mainly in their own catalogue.</p>
+
+<h2>The B2B wall is worse</h2>
+
+<p>We asked both engines who supplies <strong>316 food-grade stainless steel ball valves, half-inch</strong>. Gemini answered with Ferguson Industrial, ValveMan, Valtorc and Proflow Dynamics. ChatGPT answered with Ferguson Industrial and Valtorc. All four are US-based suppliers. No Chinese manufacturer was named by either engine.</p>
+
+<p>We asked how a small shop should find <strong>wholesale phone accessories suppliers</strong>. Both engines gave the same shape of answer: Alibaba, Global Sources, DHgate, Faire — marketplaces, plus a checklist for vetting them. Neither named a single manufacturer or wholesaler. In Gemini's answer, the only brand name to appear at all was Anker, offered as a retail brand worth stocking.</p>
+
+<p>Two caveats: B2B answers are location-sensitive, so this is one buyer's view, and two questions are not a study. But the direction was consistent — the B2B answer space routed to distributors and marketplaces, not the factory. If that holds, an industrial supplier's missing asset is not a better product page but a third-party record naming it as a supplier. Our data is consistent with that; it does not prove it.</p>
+
+<h2>What this supports, and what it does not</h2>
+
+<p>Three things the data supports:</p>
+
+<ol>
+  <li><strong>The recommendation is built from third-party pages.</strong> The measured brand's own domain was cited zero times in 30 answers. In the lighting scans, both corporate domains were cited zero times too — while both brands were being recommended on retail and review pages.</li>
+  <li><strong>Retail listings were the most-cited surface.</strong> They carry price, availability and reviews in one place — exactly the evidence a recommendation needs. Absence from the retail pages an engine reads is a visibility problem before it is a sales problem.</li>
+  <li><strong>Category matters more than nationality.</strong> Same day, same IP: charging accessories were occupied by three names, lighting by two Chinese brands with model-level detail. Both can be true at once because the underlying sources differ.</li>
+</ol>
+
+<p>What it does not support: any claim that fixing sources will produce a citation. We measured presence on one day; we did not measure what happens after changes.</p>
+
+<div class="method">
+  <h2>What this sample is, and is not</h2>
+  <ul>
+    <li><strong>Date and location:</strong> 13 December 2026, completed within one day, from a single US IP address in Missouri. Consumer answers are less location-sensitive than sourcing answers, but this is one buyer's view.</li>
+    <li><strong>Engines:</strong> ChatGPT (anonymous web session with web search) and Gemini (guest session with search grounding). Perplexity was not included.</li>
+    <li><strong>Sampling:</strong> one new session per question, one sample per question, no follow-ups, no brand names in prompts, English only.</li>
+    <li><strong>N:</strong> 30 answers (15 questions × 2 engines) for the charging sample; 12 per brand for each lighting scan; 2 answers per sourcing question.</li>
+    <li><strong>Citation caveat:</strong> 14 of 30 answers exposed no readable citation (8 with none, 6 with unlinked cards). Citation counts describe the readable subset only.</li>
+    <li><strong>This is a single sample, not a census.</strong> AI answers are non-deterministic. The same question asked again, by another account, in another city, on another day, may produce a different list. A presence rate is a record of what happened on that day, not a ranking, and not a promise.</li>
+  </ul>
+</div>
+
+<div class="cta">
+  <h2>The per-query data</h2>
+  <p>We publish the table behind this article in anonymised form: the exact question, the engine, the brands recorded for each answer (top three), and the domains cited. Ask for it and we will send it.</p>
+  <a class="btn" href="mailto:hello@answerlens.com?subject=sample%20data&amp;body=Please%20send%20the%20anonymised%20per-query%20table%20from%20the%2013%20December%20sample.">Email hello@answerlens.com — subject "sample data"</a>
+</div>
+
+<p>If you want this run on your own category, tell us the category and the market. We will tell you what the answers say before you decide anything.</p>
+
+<p class="cite">
+  <strong>Cite this:</strong> AnswerLens (2026). <em>30 AI Answers, Two Engines, Zero Mentions.</em> Published 13 December 2026.
+  <code>https://aialls-netizen.github.io/answerlens-site/research/2026-12-13-charging-accessories-ai-sources</code><br>
+  If you quote the numbers, quote the date, the engines and the sample size with them. This is a single sample, not a census.
+</p>
+
+<p class="cite">
+  <strong>Disclosure:</strong> the consumer electronics brand in this sample is anonymised; we do not name clients or prospects without permission. AnswerLens is not affiliated with, endorsed by or sponsored by OpenAI, Google or any other provider named here.
+</p>
+
+</article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="https://aialls-netizen.github.io/answerlens-site/">Home</a>
+    <a href="https://aialls-netizen.github.io/answerlens-site/privacy.html">Privacy</a>
+    <a href="https://aialls-netizen.github.io/answerlens-site/terms.html">Terms</a>
+    <a href="mailto:hello@answerlens.com">hello@answerlens.com</a>
+    <p class="copy">© 2026 AnswerLens. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
