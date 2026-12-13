@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>How we measure AI answers — AnswerLens</title>
+<meta name="description" content="Question sets, engines, sampling protocol, what a single sample means, and the limits of our measurements.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aialls-netizen.github.io/answerlens-site/method/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AnswerLens">
+<meta property="og:title" content="How we measure AI answers — AnswerLens">
+<meta property="og:description" content="Question sets, engines, sampling protocol, what a single sample means, and the limits of our measurements.">
+<meta property="og:url" content="https://aialls-netizen.github.io/answerlens-site/method/">
+<meta property="og:image" content="https://aialls-netizen.github.io/answerlens-site/method/og-method-2026-12-13.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How we measure AI answers — AnswerLens">
+<meta name="twitter:description" content="Question sets, engines, sampling protocol, what a single sample means, and the limits of our measurements.">
+<meta name="twitter:image" content="https://aialls-netizen.github.io/answerlens-site/method/og-method-2026-12-13.png">
+<style>
+
+:root{
+  color-scheme: only light;
+  --ink:#14161a; --body:#2b2f36; --muted:#5f6570; --line:#e2e5e9;
+  --bg:#ffffff; --soft:#f6f7f9; --accent:#1a4fd6; --ok:#0f7a54;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.narrow{max-width:820px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;font-size:17px}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
+header.top nav a:hover,header.top nav a[aria-current]{color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.24}
+h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 14px}
+h2{font-size:clamp(21px,2.6vw,26px);margin:38px 0 12px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 16px}
+strong{color:var(--ink)}
+.kicker{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.deck{font-size:clamp(17px,2.1vw,19.5px);color:#3c424c;margin:0 0 16px}
+.byline{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:22px;margin:0 0 8px}
+main{padding:44px 0 20px}
+.keynums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 30px}
+@media(max-width:720px){.keynums{grid-template-columns:repeat(2,1fr)}}
+.kn{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:15px 14px}
+.kn .v{font-size:25px;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.kn .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+figure{margin:24px 0 28px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 9px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #eef0f3;vertical-align:top}
+th{background:#fbfcfd;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{background:#fbfcfd;font-weight:700;color:var(--ink);border-top:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap{white-space:nowrap}
+td .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px;max-width:340px}
+td .more{color:var(--muted);font-size:13px;white-space:nowrap}
+.zero{color:var(--ok);font-weight:700}
+.callout{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:15px 19px;margin:22px 0;font-size:15.5px}
+.callout p:last-child{margin-bottom:0}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:26px 0;font-size:15px}
+.note h2{margin:0 0 8px;font-size:18px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:7px 0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.crumbs a{color:var(--muted)}
+.citebox{border-top:1px solid var(--line);margin-top:36px;padding-top:22px}
+.citebox h2{font-size:19px;margin:0 0 8px}
+.citebox p{margin:0 0 10px}
+.citebox .quote{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px}
+.fmt{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fmt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fbfcfd;padding:8px 12px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+.fmt pre{margin:0;padding:12px 14px;background:#fff;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1f2833}
+.copybtn{appearance:none;border:1px solid #c9ced6;background:#fff;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:0;text-transform:none}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.fine{font-size:13.5px;color:var(--muted)}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 50px;font-size:13.5px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:none;margin-right:18px}
+footer.site a:hover{color:var(--accent)}
+footer.site .copy{margin:12px 0 0}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How we measure AI answers, and what a single sample means",
+  "description": "The measurement protocol behind AnswerLens research notes: question sets, engines, sampling, what a single sample means, and the limitations.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "AnswerLens",
+    "url": "https://aialls-netizen.github.io/answerlens-site/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AnswerLens",
+    "url": "https://aialls-netizen.github.io/answerlens-site/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://aialls-netizen.github.io/answerlens-site/method/"
+  },
+  "url": "https://aialls-netizen.github.io/answerlens-site/method/"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">AnswerLens</a>
+    <nav aria-label="Main">
+      <a href="../index/">Index</a>
+      <a href="../method/" aria-current="page">Method</a>
+      <a href="../">Audit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<p class="kicker">Method</p>
+<h1>How we measure AI answers, and what a single sample means</h1>
+<p class="deck">This page defines the method behind every measurement note and index row we publish. It exists so that a number can be checked, and so that nobody reads more into a sample than it contains.</p>
+<p class="byline">Method version 1 &middot; published 13 December 2026 &middot; applies to all measurements recorded on or after this date</p>
+
+<h2>What we measure</h2>
+<p>We record which brand names appear in the answer an AI assistant gives to a buyer-intent question. For each answer we also record the other names that appear and, where the interface exposes them, the sources the answer cites.</p>
+<p>We do not measure rankings, traffic, sales, or a composite &ldquo;AI visibility score&rdquo;. We record what an answer said, on a date, under stated conditions.</p>
+
+<h2>The question set</h2>
+<ul>
+  <li><strong>Written as a buyer would write it.</strong> If the question does not look like something a buyer would type into an assistant, it is not in the set.</li>
+  <li><strong>Brand-neutral.</strong> The brand being measured never appears in the question. A question that names the brand measures recognition of the name, not whether the brand is recommended.</li>
+  <li><strong>No keyword lists.</strong> Questions such as &ldquo;top 10 suppliers in China&rdquo; or &ldquo;list brands&rdquo; are excluded: they measure a model's willingness to produce a list, not a buyer's decision.</li>
+  <li><strong>Fixed sets.</strong> Each category has a frozen set of questions with stable IDs. New questions are appended; old ones are not edited, so runs stay comparable.</li>
+  <li><strong>Category-specific.</strong> A question about classroom robot arms does not measure whether a factory robot vendor is recommended. Using the wrong set produces a misleading zero, so each category gets the questions its buyers actually ask.</li>
+</ul>
+
+<h2>Engines and modes</h2>
+<ul>
+  <li><strong>ChatGPT</strong> — web interface, logged out, web search enabled.</li>
+  <li><strong>Gemini</strong> — web interface, guest session, search grounding.</li>
+  <li><strong>Perplexity</strong> — not included. Its guest interface blocked automated use during the measurement period, and an approximate substitute would be worse than an honest gap.</li>
+  <li><strong>Web interface, not API.</strong> The answers a buyer sees can differ from API output. We measure what the buyer sees.</li>
+  <li><strong>One engine per batch.</strong> Every batch states which engine it used. The first B2B batch is Gemini only: ChatGPT blocked the anonymous session (Cloudflare 403) and produced 0 usable answers, so no ChatGPT row exists.</li>
+  <li><strong>Model versions are recorded when visible.</strong> Answers are not merged across engines, versions or dates.</li>
+</ul>
+
+<h2>Sampling protocol</h2>
+<ul>
+  <li>One new session per question, so no earlier answer carries into the next.</li>
+  <li>One sample per question by default. Unstable questions are repeated and the repeat is recorded.</li>
+  <li>No follow-up prompts. The first answer is the measured answer; asking again after the brand is mentioned changes the result.</li>
+  <li>A single location per batch: one US egress IP. The location is stated with each batch. B2B answers are especially sensitive to location.</li>
+  <li>English only. A translated question is a different question and is recorded separately.</li>
+  <li>Each answer carries its own recorded date; batches run within one day where possible.</li>
+  <li>Some timestamps inside a batch are estimated (marked with a leading ~ in the raw record). The date is exact; the minute is not.</li>
+</ul>
+
+<h2>What a single sample means</h2>
+<p>AI answers are non-deterministic. The same question, asked from another account, another city or another day, can produce a different list. That has three consequences for how to read our numbers:</p>
+<ol>
+  <li><strong>A presence rate is a record, not a ranking.</strong> &ldquo;Appeared in 4 of 10 answers&rdquo; describes ten answers on a date; it does not place a brand in a market.</li>
+  <li><strong>Two single runs cannot be compared as improvement or decline.</strong> A brand appearing in one run and not the next is a difference between two samples, not evidence of a trend. Trend claims need repeated sampling under the same conditions.</li>
+  <li><strong>A zero only counts when the questions cover the category.</strong> A zero produced by questions from an adjacent category is a method error, not a finding.</li>
+</ol>
+<p>This is why we publish dates, engines, sample sizes and the per-query table together. If any of those is missing, the number should not be quoted.</p>
+
+<h2>What we record for each answer</h2>
+<ul>
+  <li>Whether the measured brand appeared: yes, partial (mentioned without being recommended), or no.</li>
+  <li>Up to three other brand names, in the order they appear.</li>
+  <li>Citation domains, only when the interface exposes a readable URL. Otherwise &ldquo;not readable&rdquo; or &ldquo;no card shown&rdquo; is recorded as a fact.</li>
+  <li>Primary source type, and a short excerpt for checking.</li>
+</ul>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>We do not guarantee appearance, ranking or citation in any engine.</li>
+  <li>We do not sell placements, and there is no slot to buy.</li>
+  <li>We do not scrape private data. Only public answers are recorded.</li>
+  <li>We do not name a client or a prospect without permission.</li>
+  <li>We do not cherry-pick answers. The per-query table behind each note is available with the note.</li>
+</ul>
+
+<h2>Limitations</h2>
+<ul>
+  <li><strong>Small samples.</strong> The first batches contain one to twenty answers per category.</li>
+  <li><strong>Unreadable citations.</strong> The web interfaces often render sources as cards without URLs; when that happens, no source analysis is possible.</li>
+  <li><strong>Location.</strong> A single IP per batch. The same question can return different local companies in a different city or country.</li>
+  <li><strong>Model drift.</strong> Answers change without notice. Batches from different dates or model versions are not pooled.</li>
+</ul>
+
+<h2>Corrections</h2>
+<p>If a number disagrees with the record, the record wins. Corrections are dated and noted on the page they affect. Method changes are versioned; this page describes version 1.</p>
+
+
+<section class="citebox" aria-labelledby="cite-method">
+  <h2 id="cite-method">How to cite this</h2>
+  <p>Plain text and BibTeX are both below. Copy whichever your tool accepts.</p>
+  <div class="fmt">
+    <div class="fmt-head"><span>Plain text</span><button class="copybtn" type="button" data-copy="plain-method">Copy</button></div>
+    <pre id="plain-method">AnswerLens. (2026, December 13). How we measure AI answers, and what a single sample means. https://aialls-netizen.github.io/answerlens-site/method/</pre>
+  </div>
+  <div class="fmt">
+    <div class="fmt-head"><span>BibTeX</span><button class="copybtn" type="button" data-copy="bib-method">Copy</button></div>
+    <pre id="bib-method">@misc{answerlens2026method,
+  author       = {{AnswerLens}},
+  title        = {How we measure AI answers, and what a single sample means},
+  year         = {2026},
+  month        = dec,
+  day          = {13},
+  howpublished = {\url{https://aialls-netizen.github.io/answerlens-site/method/}},
+  note         = {Method v1, published 13 December 2026}
+}</pre>
+  </div>
+  <p class="fine">If you quote the numbers, quote the date, the measurement conditions and the sample size with them. These pages record single samples, not censuses.</p>
+</section>
+
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="../">Home</a>
+    <a href="../index/">Index</a>
+    <a href="../method/">Method</a>
+    <a href="../privacy.html">Privacy</a>
+    <a href="../terms.html">Terms</a>
+    <p class="copy">&copy; 2026 AnswerLens. Measurements are samples, not guarantees. AnswerLens is not affiliated with OpenAI, Google or any other AI provider named on this site.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('[data-copy]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function(){
+      var target = document.getElementById(this.getAttribute('data-copy'));
+      if (!target) return;
+      var text = target.textContent;
+      var self = this;
+      var done = function(){
+        self.textContent = 'Copied';
+        setTimeout(function(){ self.textContent = 'Copy'; }, 1500);
+      };
+      var fallback = function(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
