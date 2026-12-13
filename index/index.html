@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Measurement index: AI answers by category — AnswerLens</title>
+<meta name="description" content="Every category we have measured: dates, sample sizes, engine, top names and Chinese-brand counts. 18 answers across 3 categories, Gemini only, last updated 2026-12-13.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aialls-netizen.github.io/answerlens-site/index/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnswerLens">
+<meta property="og:title" content="Measurement index: AI answers by category — AnswerLens">
+<meta property="og:description" content="Every category we have measured: dates, sample sizes, engine, top names and Chinese-brand counts. 18 answers across 3 categories, Gemini only, last updated 2026-12-13.">
+<meta property="og:url" content="https://aialls-netizen.github.io/answerlens-site/index/">
+<meta property="og:image" content="https://aialls-netizen.github.io/answerlens-site/index/og-index-2026-12-13.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Measurement index: AI answers by category — AnswerLens">
+<meta name="twitter:description" content="Every category we have measured: dates, sample sizes, engine, top names and Chinese-brand counts. 18 answers across 3 categories, Gemini only, last updated 2026-12-13.">
+<meta name="twitter:image" content="https://aialls-netizen.github.io/answerlens-site/index/og-index-2026-12-13.png">
+<style>
+
+:root{
+  color-scheme: only light;
+  --ink:#14161a; --body:#2b2f36; --muted:#5f6570; --line:#e2e5e9;
+  --bg:#ffffff; --soft:#f6f7f9; --accent:#1a4fd6; --ok:#0f7a54;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.narrow{max-width:820px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;font-size:17px}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
+header.top nav a:hover,header.top nav a[aria-current]{color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.24}
+h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 14px}
+h2{font-size:clamp(21px,2.6vw,26px);margin:38px 0 12px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 16px}
+strong{color:var(--ink)}
+.kicker{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.deck{font-size:clamp(17px,2.1vw,19.5px);color:#3c424c;margin:0 0 16px}
+.byline{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:22px;margin:0 0 8px}
+main{padding:44px 0 20px}
+.keynums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 30px}
+@media(max-width:720px){.keynums{grid-template-columns:repeat(2,1fr)}}
+.kn{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:15px 14px}
+.kn .v{font-size:25px;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.kn .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+figure{margin:24px 0 28px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 9px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #eef0f3;vertical-align:top}
+th{background:#fbfcfd;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{background:#fbfcfd;font-weight:700;color:var(--ink);border-top:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap{white-space:nowrap}
+td .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px;max-width:340px}
+td .more{color:var(--muted);font-size:13px;white-space:nowrap}
+.zero{color:var(--ok);font-weight:700}
+.callout{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:15px 19px;margin:22px 0;font-size:15.5px}
+.callout p:last-child{margin-bottom:0}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:26px 0;font-size:15px}
+.note h2{margin:0 0 8px;font-size:18px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:7px 0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.crumbs a{color:var(--muted)}
+.citebox{border-top:1px solid var(--line);margin-top:36px;padding-top:22px}
+.citebox h2{font-size:19px;margin:0 0 8px}
+.citebox p{margin:0 0 10px}
+.citebox .quote{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px}
+.fmt{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fmt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fbfcfd;padding:8px 12px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+.fmt pre{margin:0;padding:12px 14px;background:#fff;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1f2833}
+.copybtn{appearance:none;border:1px solid #c9ced6;background:#fff;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:0;text-transform:none}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.fine{font-size:13.5px;color:var(--muted)}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 50px;font-size:13.5px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:none;margin-right:18px}
+footer.site a:hover{color:var(--accent)}
+footer.site .copy{margin:12px 0 0}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "AnswerLens measurement index: AI answers by category",
+  "description": "Per-category record of brand names in AI answers to buyer-intent questions: 3 categories, 18 answers, recorded 2026-12-13. Gemini only in this batch; ChatGPT 0 (blocked). Citation URLs not readable in guest mode.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "creator": {
+    "@type": "Organization",
+    "name": "AnswerLens",
+    "url": "https://aialls-netizen.github.io/answerlens-site/"
+  },
+  "isAccessibleForFree": true,
+  "temporalCoverage": "2026-12-13/2026-12-13",
+  "spatialCoverage": "US IP address",
+  "url": "https://aialls-netizen.github.io/answerlens-site/index/",
+  "variableMeasured": [
+    "category",
+    "measurement date",
+    "questions",
+    "answers",
+    "engine",
+    "top three brand names",
+    "Chinese brands named"
+  ],
+  "hasPart": [
+    {
+      "@type": "Dataset",
+      "name": "Commercial kitchen equipment — measurement detail",
+      "url": "https://aialls-netizen.github.io/answerlens-site/index/commercial-kitchen-equipment.html"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Industrial fasteners & hardware — measurement detail",
+      "url": "https://aialls-netizen.github.io/answerlens-site/index/industrial-fasteners.html"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Packaging & labels — measurement detail",
+      "url": "https://aialls-netizen.github.io/answerlens-site/index/packaging-supplies.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">AnswerLens</a>
+    <nav aria-label="Main">
+      <a href="../index/" aria-current="page">Index</a>
+      <a href="../method/">Method</a>
+      <a href="../">Audit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<p class="kicker">Measurement index</p>
+<h1>What AI answers say, category by category</h1>
+<p class="deck">Every category we have measured, with the date, the sample size, the engine and the names that came back. Small samples on purpose: this is a record, not a survey.</p>
+<p class="byline">Last updated 2026-12-13 &middot; 3 categories &middot; 18 answers &middot; Gemini only in this batch</p>
+
+<div class="keynums">
+  <div class="kn"><div class="v">3</div><div class="l">categories measured</div></div>
+  <div class="kn"><div class="v">18</div><div class="l">answers on record</div></div>
+  <div class="kn"><div class="v">52</div><div class="l">brand names recorded</div></div>
+  <div class="kn"><div class="v">0</div><div class="l">names recorded twice</div></div>
+</div>
+
+<div class="callout">
+  <p><strong>No brand was named twice across the 18 answers in this batch.</strong> Each answer produced its own shortlist. That is a finding about sourcing questions, not a ranking failure: with one sample per question, there is no stable category leader to rank. No Chinese brand reached the top three in any of the 18 answers.</p>
+</div>
+
+<figure>
+  <div class="tablewrap">
+    <table>
+      <caption>One row per category, sorted by sample size. Click a category for every question and what the answer named.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col">Last measured</th>
+          <th scope="col" class="num">Questions</th>
+          <th scope="col" class="num">Answers</th>
+          <th scope="col">Engine</th>
+          <th scope="col">Top names (1st per question)</th>
+          <th scope="col" class="num">Chinese brands</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="commercial-kitchen-equipment.html">Commercial kitchen equipment</a><span class="sub">Countertop equipment for a small bakery, asked as a purchase decision.</span></td><td class="nowrap">2026-12-13</td><td class="num">6</td><td class="num">6</td><td>Gemini only</td><td>Cadco · Hobart · La Marzocco <span class="more">+3 more</span></td><td class="num">0</td></tr><tr><td><a href="industrial-fasteners.html">Industrial fasteners &amp; hardware</a><span class="sub">Bulk fasteners, marine hinges and enclosure hardware, asked the way a US buyer asks.</span></td><td class="nowrap">2026-12-13</td><td class="num">6</td><td class="num">6</td><td>Gemini only</td><td>Fasteners Direct · Kimball Midwest · GEMLUX (GEM Products) <span class="more">+3 more</span></td><td class="num">0</td></tr><tr><td><a href="packaging-supplies.html">Packaging &amp; labels</a><span class="sub">Mailers, labels, thermal printers and pallet wrap for e-commerce and 3PL buyers.</span></td><td class="nowrap">2026-12-13</td><td class="num">6</td><td class="num">6</td><td>Gemini only</td><td>noissue · Zebra · Uline <span class="more">+3 more</span></td><td class="num">0</td></tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Total</td>
+          <td>2026-12-13</td>
+          <td class="num">18</td>
+          <td class="num">18</td>
+          <td>Gemini only</td>
+          <td>52 names, no repeats</td>
+          <td class="num">0</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</figure>
+
+<p class="fine">Categories: Commercial kitchen equipment, Industrial fasteners &amp; hardware, Packaging &amp; labels. &ldquo;Top names&rdquo; are the brand placed first in each answer; three are shown here and the rest are on the category page. In this batch no name appears in more than one answer, so there is no ranking to show. &ldquo;Chinese brands&rdquo; counts answers where a Chinese brand reached the top three. Citation URLs were not readable in guest mode for 18 of 18 answers — the interface showed site names as cards without links — so citation domains are not captured in this batch.</p>
+
+<h2>How to read this table</h2>
+<ul>
+  <li><strong>Questions and answers are different numbers.</strong> Each question was asked once to the engine in the batch. A category with 6 questions and one engine has 6 answers.</li>
+  <li><strong>The date is when the answers were recorded</strong>, not when the page was edited.</li>
+  <li><strong>Sample sizes are shown, not hidden.</strong> A category with one answer is labelled as such.</li>
+  <li><strong>Rows are not comparable to each other as rankings.</strong> Different categories, different question sets.</li>
+</ul>
+
+<h2>Limitations: read these before quoting</h2>
+<ul>
+  <li><strong>One engine only: Gemini.</strong> ChatGPT produced 0 usable answers in this batch — the anonymous web session was blocked by Cloudflare 403 — so nothing on this page speaks for ChatGPT.</li>
+  <li><strong>One sample per question.</strong> Each question was asked once. AI answers vary between runs; a repeat may return a different list, and one run is not a trend.</li>
+  <li><strong>Throttled after roughly 11 answers.</strong> Gemini served a rate-limit page from about the 11th answer onward; the batch continued only after the overlay was dismissed. Coverage was capped at six questions per category.</li>
+  <li><strong>Citations not captured.</strong> Guest mode rendered sources as site-name cards without links. That is a capture limit, not evidence that an answer cited nothing, so this page makes no claim about which sources the answers used.</li>
+  <li><strong>No history.</strong> Each category has one batch so far. When a category is re-run, the new batch replaces the row and the earlier batch stays on the category page.</li>
+</ul>
+
+<p>If a number here disagrees with a note we published, the note and its per-query table win. Tell us and we will correct the index with a dated note. <a href="../method/">How we measure</a> explains the protocol and its limits.</p>
+
+<p class="fine">Published notes that use this method: <a href="../research/2026-12-13-charging-accessories-ai-answers.html">30 AI answers, zero mentions</a> &middot; <a href="../research/2026-12-13-ai-sourcing-answers.html">Ask AI for a supplier and it names whoever can be called today</a>.</p>
+
+
+<section class="citebox" aria-labelledby="cite-index">
+  <h2 id="cite-index">How to cite this</h2>
+  <p>Plain text and BibTeX are both below. Copy whichever your tool accepts.</p>
+  <p class="quote">If you quote one sentence, use this one: &ldquo;In 18 answers recorded on 13 December 2026 across 3 B2B categories, 52 brand names were recorded and no name appeared twice; no Chinese brand reached the top three (AnswerLens, 13 December 2026).&rdquo;</p>
+<div class="fmt">
+    <div class="fmt-head"><span>Plain text</span><button class="copybtn" type="button" data-copy="plain-index">Copy</button></div>
+    <pre id="plain-index">AnswerLens. (2026, December 13). Measurement index: AI answers by category. https://aialls-netizen.github.io/answerlens-site/index/</pre>
+  </div>
+  <div class="fmt">
+    <div class="fmt-head"><span>BibTeX</span><button class="copybtn" type="button" data-copy="bib-index">Copy</button></div>
+    <pre id="bib-index">@misc{answerlens2026index,
+  author       = {{AnswerLens}},
+  title        = {Measurement index: AI answers by category},
+  year         = {2026},
+  month        = dec,
+  day          = {13},
+  howpublished = {\url{https://aialls-netizen.github.io/answerlens-site/index/}},
+  note         = {3 categories, 18 answers, recorded 2026-12-13; single sample, not a census}
+}</pre>
+  </div>
+  <p class="fine">If you quote the numbers, quote the date, the measurement conditions and the sample size with them. These pages record single samples, not censuses.</p>
+</section>
+
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="../">Home</a>
+    <a href="../index/">Index</a>
+    <a href="../method/">Method</a>
+    <a href="../privacy.html">Privacy</a>
+    <a href="../terms.html">Terms</a>
+    <p class="copy">&copy; 2026 AnswerLens. Measurements are samples, not guarantees. AnswerLens is not affiliated with OpenAI, Google or any other AI provider named on this site.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('[data-copy]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function(){
+      var target = document.getElementById(this.getAttribute('data-copy'));
+      if (!target) return;
+      var text = target.textContent;
+      var self = this;
+      var done = function(){
+        self.textContent = 'Copied';
+        setTimeout(function(){ self.textContent = 'Copy'; }, 1500);
+      };
+      var fallback = function(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
