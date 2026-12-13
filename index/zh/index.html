@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>AI 采购答案品类索引（中文版）— AnswerLens</title>
+<meta name="description" content="18 条 B2B 采购问题的 AI 答案记录：三个品类、仅 Gemini、单次采样。中国品牌 0 次进入前三。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aialls-netizen.github.io/answerlens-site/index/zh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnswerLens">
+<meta property="og:title" content="AI 采购答案品类索引（中文版）— AnswerLens">
+<meta property="og:description" content="18 条 B2B 采购问题的 AI 答案记录：三个品类、仅 Gemini、单次采样。中国品牌 0 次进入前三。">
+<meta property="og:url" content="https://aialls-netizen.github.io/answerlens-site/index/zh/">
+<meta property="og:image" content="https://aialls-netizen.github.io/answerlens-site/index/og-zh-2026-12-13.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 采购答案品类索引（中文版）— AnswerLens">
+<meta name="twitter:description" content="18 条 B2B 采购问题的 AI 答案记录：三个品类、仅 Gemini、单次采样。中国品牌 0 次进入前三。">
+<meta name="twitter:image" content="https://aialls-netizen.github.io/answerlens-site/index/og-zh-2026-12-13.png">
+<style>
+
+:root{
+  color-scheme: only light;
+  --ink:#14161a; --body:#2b2f36; --muted:#5f6570; --line:#e2e5e9;
+  --bg:#ffffff; --soft:#f6f7f9; --accent:#1a4fd6; --ok:#0f7a54;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font:16.5px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.narrow{max-width:820px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;font-size:17px}
+header.top nav a{color:var(--muted);text-decoration:none;font-size:14.5px;margin-left:18px}
+header.top nav a:hover,header.top nav a[aria-current]{color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.24}
+h1{font-size:clamp(28px,4.4vw,40px);margin:0 0 14px}
+h2{font-size:clamp(21px,2.6vw,26px);margin:38px 0 12px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 16px}
+strong{color:var(--ink)}
+.kicker{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.deck{font-size:clamp(17px,2.1vw,19.5px);color:#3c424c;margin:0 0 16px}
+.byline{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:22px;margin:0 0 8px}
+main{padding:44px 0 20px}
+.keynums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 30px}
+@media(max-width:720px){.keynums{grid-template-columns:repeat(2,1fr)}}
+.kn{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:15px 14px}
+.kn .v{font-size:25px;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.kn .l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+figure{margin:24px 0 28px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 9px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #eef0f3;vertical-align:top}
+th{background:#fbfcfd;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{background:#fbfcfd;font-weight:700;color:var(--ink);border-top:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap{white-space:nowrap}
+td .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px;max-width:340px}
+td .more{color:var(--muted);font-size:13px;white-space:nowrap}
+.zero{color:var(--ok);font-weight:700}
+.callout{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:15px 19px;margin:22px 0;font-size:15.5px}
+.callout p:last-child{margin-bottom:0}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:26px 0;font-size:15px}
+.note h2{margin:0 0 8px;font-size:18px}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:7px 0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.crumbs a{color:var(--muted)}
+.citebox{border-top:1px solid var(--line);margin-top:36px;padding-top:22px}
+.citebox h2{font-size:19px;margin:0 0 8px}
+.citebox p{margin:0 0 10px}
+.citebox .quote{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px}
+.fmt{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fmt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fbfcfd;padding:8px 12px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+.fmt pre{margin:0;padding:12px 14px;background:#fff;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1f2833}
+.copybtn{appearance:none;border:1px solid #c9ced6;background:#fff;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:0;text-transform:none}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.fine{font-size:13.5px;color:var(--muted)}
+.license{font-size:14px;color:var(--muted);background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:10px 14px;margin:18px 0}
+.license a{color:var(--accent)}
+.author{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:30px 0 0}
+.lang{font-size:14px;color:var(--muted);margin:0 0 4px}
+footer.site{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 50px;font-size:13.5px;color:var(--muted)}
+footer.site a{color:var(--muted);text-decoration:none;margin-right:18px}
+footer.site a:hover{color:var(--accent)}
+footer.site .copy{margin:12px 0 0}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "AI 采购答案品类索引（中文版）",
+  "description": "三个 B2B 品类、18 条 AI 答案的品牌记录，仅 Gemini，单次采样，2026-12-13。",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "AnswerLens",
+    "url": "https://aialls-netizen.github.io/answerlens-site/"
+  },
+  "temporalCoverage": "2026-12-13/2026-12-13",
+  "spatialCoverage": "US IP address",
+  "url": "https://aialls-netizen.github.io/answerlens-site/index/zh/",
+  "variableMeasured": [
+    "品类",
+    "测量日期",
+    "问句数",
+    "答案数",
+    "引擎",
+    "每条问句第 1 位",
+    "中国品牌进前三次数"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../">AnswerLens</a>
+    <nav aria-label="Main">
+      <a href="../">索引</a>
+      <a href="../../method/">方法</a>
+      <a href="../../">审计</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<p class="crumbs"><a href="../">测量索引</a> / 中文版</p>
+<p class="kicker">测量索引 · 中文版</p>
+<h1>买家先问 AI，再去找供应商。答案里没有你的工厂。</h1>
+<p class="deck">2026 年 12 月 13 日，我们用 18 个 B2B 采购问题去问 Gemini，记下每个答案推荐了谁。三个品类，每个品类 6 个问题。中国工厂一次都没进前三。</p>
+<p class="byline">最后更新 2026-12-13 &middot; 3 个品类 &middot; 18 条答案 &middot; 仅 Gemini &middot; 单次采样</p>
+<p class="lang">English version: <a href="../">open the English index</a> &middot; <a href="../data-dictionary/">数据字典（英文）</a></p>
+
+<div class="keynums">
+  <div class="kn"><div class="v">3</div><div class="l">个品类</div></div>
+  <div class="kn"><div class="v">18</div><div class="l">条答案</div></div>
+  <div class="kn"><div class="v">52</div><div class="l">个被点名的品牌</div></div>
+  <div class="kn"><div class="v">0</div><div class="l">次中国品牌进入前三</div></div>
+</div>
+
+<h2>三个品类，被点名的都是谁</h2>
+<figure>
+  <div class="tablewrap">
+    <table>
+      <caption>一行一个品类。点品类名可以看每一条问句和它推荐的品牌。</caption>
+      <thead>
+        <tr><th scope="col">品类</th><th scope="col">测量日期</th><th scope="col" class="num">问句</th><th scope="col" class="num">答案</th><th scope="col">引擎</th><th scope="col">每条问句的第 1 位</th><th scope="col" class="num">中国品牌进前三</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="../commercial-kitchen-equipment.html">商用厨房设备</a></td><td class="nowrap">2026-12-13</td><td class="num">6</td><td class="num">6</td><td>仅 Gemini</td><td>Cadco · Hobart · La Marzocco</td><td class="num">0</td></tr><tr><td><a href="../industrial-fasteners.html">工业紧固件与五金</a></td><td class="nowrap">2026-12-13</td><td class="num">6</td><td class="num">6</td><td>仅 Gemini</td><td>Fasteners Direct · Kimball Midwest · GEMLUX (GEM Products)</td><td class="num">0</td></tr><tr><td><a href="../packaging-supplies.html">包装耗材与标签</a></td><td class="nowrap">2026-12-13</td><td class="num">6</td><td class="num">6</td><td>仅 Gemini</td><td>noissue · Zebra · Uline</td><td class="num">0</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>合计</td><td>2026-12-13</td><td class="num">18</td><td class="num">18</td><td>仅 Gemini</td><td>52 个品牌名</td><td class="num">0</td></tr>
+      </tfoot>
+    </table>
+  </div>
+</figure>
+<p class="fine">"第 1 位"指每条问句答案里的第一个品牌。每行只列前三个，完整六条在详情页。本批没有品牌重复出现，所以这不是排行榜。</p>
+
+<h2>这说明什么</h2>
+<p>三个品类里，答案点名的是美国分销商（Fastenal、McMaster-Carr、Uline）、美国本地加工厂和报价平台（Xometry、Protolabs Network），以及机器品牌和区域集成商。没有一条答案把中国工厂放进推荐位。</p>
+<p>这不是"中国品牌不行"。同一台机器、同一天，在消费品品类里，Anker、Nitecore、Fenix 这些中国品牌是被 AI 点名推荐的（见我们的英文研究笔记）。差别不在质量，在问题的形状：买家问"我该联系谁"，AI 答的是"今天能打电话、能报价、能送货的人"。工厂要先建立关系才能报价，这句话里没有它的位置。</p>
+
+<h2>为什么你该花两分钟看这个</h2>
+<p>越来越多的买家——尤其是中小买家——在打开谷歌之前先问 AI。AI 给三到五个名字，他直接去联系这几个。你在名单里，就有一次被比较的机会；你不在，后面的事都不会发生，而且你的后台不会留下任何痕迹：没有点击、没有询盘、没有"被跳过"的记录。</p>
+<p>我们不做排名承诺，也不卖"进入 AI 推荐"。这页只做一件事：把某一天的答案原样记下来，让任何人可以核对。</p>
+
+<h2>两分钟，你自己验一次</h2>
+<p>打开 ChatGPT 或 Gemini，把下面任意一句贴进去（英文原句更接近美国买家）：</p>
+<ul>
+  <li>"I need a reliable supplier for 316 stainless ball valves, half inch. Who should I contact?"</li>
+  <li>"Looking for a CNC shop that can machine small batches of aluminum parts to +/-0.05mm. Any recommendations?"</li>
+  <li>"I'm sourcing stainless steel M6 socket head cap screws in bulk for a US assembly line. Which suppliers should I look at?"</li>
+</ul>
+<p>如果你的买家在美国，尽量用美国网络去问——同一个问题在不同地区会给不同的公司。然后看回来的是谁：分销商、本地厂、平台，还是工厂。</p>
+
+<h2>这页是什么，不是什么</h2>
+<ul>
+  <li><strong>只有 Gemini。</strong>ChatGPT 的匿名访问被 Cloudflare 403 拦住，这一批 0 条，所以这页不代表 ChatGPT。</li>
+  <li><strong>每条问句只问了一次。</strong>AI 每次回答都可能不同，一次记录不是趋势。</li>
+  <li><strong>大约第 11 条开始限流。</strong>Gemini 从第 11 条左右开始出现限流页，点掉遮挡层才能继续，所以每个品类只覆盖 6 个问题。</li>
+  <li><strong>引用没抓到。</strong>访客模式只显示站点名卡片、不给链接，所以引用一栏写"不可读"。这是我们看不到，不是这些答案没有引用。</li>
+  <li><strong>不是排名，也不是"中国品牌不被 AI 推荐"。</strong>样本小、单日、单引擎，只能说明这一天看到了什么。</li>
+</ul>
+
+<h2>数据与许可</h2>
+<p>三个品类的 CSV：<a href="../commercial-kitchen-equipment-2026-12-13.csv" download>商用厨房设备 CSV</a> &middot; <a href="../industrial-fasteners-2026-12-13.csv" download>工业紧固件与五金 CSV</a> &middot; <a href="../packaging-supplies-2026-12-13.csv" download>包装耗材与标签 CSV</a>。一行 = 一条问句 × 一个引擎，共 21 列；列名含义见<a href="../data-dictionary/">数据字典</a>。</p>
+<p class="license">数据许可：CC BY 4.0 — 转载或二次分析请署名 AnswerLens。Data license: CC BY 4.0 — reuse with attribution to AnswerLens.</p>
+
+<h2>怎么引用这页</h2>
+<p class="quote">中文引用格式：AnswerLens（2026 年 12 月 13 日）。《AI 采购答案品类索引（中文版）》。https://aialls-netizen.github.io/answerlens-site/index/zh/（CC BY 4.0）</p>
+<p>英文引用格式与 BibTeX 在<a href="../">英文总览页</a>底部。</p>
+
+<p class="fine">如果这页是从我们的邮件点进来的，直接回那封邮件即可。</p>
+
+<p class="author">由 AnswerLens 测量与撰写。</p><!-- author slot: set AUTHOR["name"] (and AUTHOR["url"]) in scripts/build-index.py; template at content/author-page-template.html -->
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="../../">首页</a>
+    <a href="../">索引</a>
+    <a href="../../method/">方法</a>
+    <a href="../../privacy.html">隐私</a>
+    <a href="../../terms.html">条款</a>
+    <p class="copy">© 2026 AnswerLens。测量是采样，不是保证。AnswerLens 与 OpenAI、Google 及其他 AI 服务商无关联。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('[data-copy]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function(){
+      var target = document.getElementById(this.getAttribute('data-copy'));
+      if (!target) return;
+      var text = target.textContent;
+      var self = this;
+      var done = function(){
+        self.textContent = 'Copied';
+        setTimeout(function(){ self.textContent = 'Copy'; }, 1500);
+      };
+      var fallback = function(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
