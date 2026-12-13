@@ -89,6 +89,10 @@ td .more{color:var(--muted);font-size:13px;white-space:nowrap}
 .copybtn{appearance:none;border:1px solid #c9ced6;background:#fff;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:0;text-transform:none}
 .copybtn:hover{border-color:var(--accent);color:var(--accent)}
 .fine{font-size:13.5px;color:var(--muted)}
+.license{font-size:14px;color:var(--muted);background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:10px 14px;margin:18px 0}
+.license a{color:var(--accent)}
+.author{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:30px 0 0}
+.lang{font-size:14px;color:var(--muted);margin:0 0 4px}
 footer.site{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 50px;font-size:13.5px;color:var(--muted)}
 footer.site a{color:var(--muted);text-decoration:none;margin-right:18px}
 footer.site a:hover{color:var(--accent)}
@@ -213,7 +217,7 @@ footer.site .copy{margin:12px 0 0}
 <h2>Corrections</h2>
 <p>If a number disagrees with the record, the record wins. Corrections are dated and noted on the page they affect. Method changes are versioned; this page describes version 1.</p>
 
-
+<p class="author">Written and measured by AnswerLens.</p><!-- author slot: set AUTHOR["name"] (and AUTHOR["url"]) in scripts/build-index.py; template at content/author-page-template.html -->
 <section class="citebox" aria-labelledby="cite-method">
   <h2 id="cite-method">How to cite this</h2>
   <p>Plain text and BibTeX are both below. Copy whichever your tool accepts.</p>
@@ -230,7 +234,8 @@ footer.site .copy{margin:12px 0 0}
   month        = dec,
   day          = {13},
   howpublished = {\url{https://aialls-netizen.github.io/answerlens-site/method/}},
-  note         = {Method v1, published 13 December 2026}
+  note         = {Method v1, published 13 December 2026},
+  % doi        = {TBD - to be registered}
 }</pre>
   </div>
   <p class="fine">If you quote the numbers, quote the date, the measurement conditions and the sample size with them. These pages record single samples, not censuses.</p>
