@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Search Visibility Audit — measure your brand in ChatGPT, Perplexity and Gemini | AnswerLens</title>
+<meta name="description" content="A fixed-scope audit that measures how your brand appears in AI answers from ChatGPT, Perplexity, Gemini, Google AI Overviews and Microsoft Copilot. Baseline, competitor comparison, cited-source gaps and a 30-day action list. PDF delivered in 5 business days.">
+<style>
+:root{
+  --ink:#14161a; --body:#2b2f36; --muted:#5f6570; --line:#e2e5e9;
+  --bg:#ffffff; --soft:#f6f7f9; --accent:#1a4fd6; --accent-ink:#ffffff;
+  --warn-bg:#fff8ee; --warn-line:#d98a1a; --ok:#0f7a54;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.narrow{max-width:800px;margin:0 auto}
+h1,h2,h3,h4{color:var(--ink);letter-spacing:-.02em;line-height:1.22}
+h1{font-size:clamp(30px,4.6vw,46px);margin:0 0 18px}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+h3{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 16px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;font-size:17px}
+nav.top{display:flex;gap:20px;align-items:center;font-size:14.5px}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--accent)}
+@media(max-width:720px){nav.top a.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,92px) 0 clamp(40px,6vw,64px);background:linear-gradient(180deg,#fbfcfe 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--body);max-width:720px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 18px}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15.5px;border:1px solid transparent;transition:.15s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#163fa8}
+.btn-ghost{border-color:#c9ced6;color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.fine{font-size:13.5px;color:var(--muted);margin:0}
+.engines{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none;padding:0}
+.engines li{font-size:13px;color:#3c424c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+/* sections */
+section{padding:clamp(40px,6vw,72px) 0}
+section.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+
+/* problem */
+.scenario{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:18px 20px;margin:26px 0}
+.scenario p:last-child{margin-bottom:0}
+.scenario .q{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:#1f2833;background:#f3f6fb;border-radius:5px;padding:3px 7px}
+
+/* deliverables */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g2,.g4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.card p{margin:0;font-size:15px;color:var(--body)}
+.card .num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:8px}
+
+/* report toc */
+.report{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:760px;margin:8px auto 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.report-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fbfcfd;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.report-head strong{color:var(--ink);font-size:14px}
+.report ol{list-style:none;counter-reset:toc;margin:0;padding:6px 0}
+.report li{counter-increment:toc;display:flex;gap:14px;padding:11px 18px;border-bottom:1px solid #f0f2f5;font-size:15px}
+.report li:last-child{border-bottom:0}
+.report li::before{content:counter(toc,decimal-leading-zero);color:#a2a9b4;font-variant-numeric:tabular-nums;font-size:13px;padding-top:3px;min-width:22px}
+.report li span small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* no-promise */
+.warn{background:var(--warn-bg);border:1px solid #f0d9b5;border-left:4px solid var(--warn-line);border-radius:0 10px 10px 0;padding:24px 26px}
+.warn h2{color:#7a4a05}
+.warn ul{margin:14px 0 0;padding-left:20px}
+.warn li{margin:9px 0;color:#3e3323}
+.warn li strong{color:#2b2415}
+.warn .closer{margin:18px 0 0;padding-top:16px;border-top:1px solid #eedfc8;font-weight:600;color:#2b2415}
+
+/* pricing */
+.pricing{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);align-items:start;margin-top:26px}
+@media(max-width:920px){.pricing{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px;display:flex;flex-direction:column;height:100%}
+.plan.featured{border-color:#b9c6ea;box-shadow:0 6px 24px rgba(26,79,214,.08)}
+.plan .tag{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--accent);background:#eef2fd;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.plan .name{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 5px}
+.plan .desc{font-size:13.5px;color:var(--muted);margin:0 0 16px;min-height:40px}
+.price{display:flex;align-items:baseline;gap:6px;margin:0 0 4px}
+.price .amount{font-size:34px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.price .unit{font-size:14px;color:var(--muted)}
+.plan .bill{font-size:13px;color:var(--muted);margin:0 0 18px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.plan li{position:relative;padding-left:22px;margin:9px 0;font-size:14.5px;color:var(--body)}
+.plan li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.plan .btn{text-align:center;width:100%}
+.pricing-note{font-size:13px;color:var(--muted);margin:22px 0 0;max-width:820px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;counter-reset:step}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;counter-increment:step}
+.step .day{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.step h3{font-size:15.5px;margin:0 0 6px}
+.step p{font-size:14px;margin:0;color:var(--body)}
+
+/* faq */
+.faq{max-width:860px;margin:26px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 34px 18px 0;font-weight:600;color:var(--ink);font-size:16px;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:15px;font-size:22px;font-weight:400;color:var(--muted);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .ans{padding:0 34px 20px 0;color:var(--body);font-size:15px}
+.faq .ans p:last-child{margin-bottom:0}
+
+/* closing */
+.closing{background:#101828;color:#e7eaf0;padding:clamp(44px,6vw,72px) 0}
+.closing h2{color:#fff}
+.closing p{color:#c3c9d6;max-width:640px}
+.closing .btn-primary{background:#fff;color:#101828}
+.closing .btn-primary:hover{background:#e7eaf0}
+.closing .btn-ghost{border-color:#3b4557;color:#e7eaf0;background:transparent}
+.closing .btn-ghost:hover{border-color:#8e97a8;color:#fff}
+.closing .fine{color:#98a2b3;margin-top:18px}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:36px 0 56px;font-size:14px;color:var(--muted)}
+footer.site .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer.site a{color:var(--muted);text-decoration:none;margin-right:18px}
+footer.site a:hover{color:var(--accent)}
+footer.site .legal{margin:0}
+footer.site .copy{margin:14px 0 0}
+@media(max-width:560px){footer.site .row{flex-direction:column;gap:12px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">AnswerLens</a>
+    <nav class="top" aria-label="Main">
+      <a href="#what-you-get" class="hide-sm">What you get</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+      <a href="mailto:hello@answerlens.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI search visibility audit</span>
+    <h1>We measure how your brand shows up in ChatGPT, Perplexity and Gemini.</h1>
+    <p class="lede">A fixed-scope audit for export brands and cross-border e-commerce sellers. You get a documented baseline, a side-by-side competitor comparison, the sources the AI cited instead of you, and a 30-day action list — delivered as a PDF in five business days.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">See pricing</a>
+      <a class="btn btn-ghost" href="mailto:hello@answerlens.com?subject=Question%20about%20the%20AI%20visibility%20audit">Ask a question first</a>
+    </div>
+    <p class="fine">Fixed scope, fixed price, no retainer required. Not affiliated with or endorsed by any AI provider.</p>
+    <ul class="engines" aria-label="Engines measured">
+      <li>ChatGPT</li>
+      <li>Perplexity</li>
+      <li>Gemini</li>
+      <li>Google AI Overviews</li>
+      <li>Microsoft Copilot</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. PROBLEM -->
+<section>
+  <div class="wrap narrow">
+    <p class="kicker">The problem</p>
+    <h2>The shortlist is being written before you ever hear about it.</h2>
+    <p>A buyer in Germany opens ChatGPT and types a sentence like this:</p>
+
+    <div class="scenario">
+      <p><span class="q">"private-label bamboo kitchenware suppliers in Taiwan with FSC certification, mid-size MOQ"</span></p>
+      <p>The assistant answers with four names and a one-line reason for each. The buyer reads it, and emails those four. Nothing else happens — no follow-up search, no browsing, no comparison shopping.</p>
+    </div>
+
+    <p>If your brand is not in that answer, nothing happens on your side either. No impression. No click. No session. Nothing appears in your analytics, because nothing ever reached your site.</p>
+
+    <p>That is what makes this hard to notice. AI-mediated buying leaves no trace on the seller's side. You cannot see the queries you were absent from, and you will not get an alert telling you that a competitor was recommended instead of you.</p>
+
+    <p>The answers are not stable either. The same question asked in German, from a different account, on a different day, returns a different list. One favourable answer that you happened to see yourself is not a measurement — it is one sample out of many.</p>
+
+    <p>So the useful question is not <em>"are we in ChatGPT?"</em> It is: across a fixed set of buyer-intent queries, in the languages and markets you actually sell into, how often does your brand appear, in what role, and which sources are being cited instead of you? That is a question with a measurable answer, and it is the one this audit answers.</p>
+  </div>
+</section>
+
+<!-- 3. WHAT YOU GET -->
+<section class="alt" id="what-you-get">
+  <div class="wrap">
+    <div class="narrow" style="margin-left:auto;margin-right:auto">
+      <p class="kicker">What you get</p>
+      <h2>Four things, in one report.</h2>
+      <p>Every audit uses a fixed query set agreed at intake, so the numbers can be compared against later runs. Sampling spans several days on purpose — one moment in time would be misleading.</p>
+    </div>
+
+    <div class="grid g4" style="margin-top:26px">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Visibility baseline</h3>
+        <p>For each query: whether your brand appeared, in what position within the answer, how it was framed (recommended, mentioned, or absent), and which pages the engine cited as its sources.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Competitor comparison</h3>
+        <p>Up to three competitors (six on the Deep audit) run against the same query set on the same days, so the comparison reflects the same conditions rather than a different week.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Cited-source gaps</h3>
+        <p>The domains the engines quoted instead of you — marketplaces, directories, trade press, forums, PDFs, review sites — ranked by how often they were used. This tells you which surfaces actually feed the answers in your category.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>30-day action list</h3>
+        <p>A prioritised list of changes, each with the surface it targets, the evidence behind it, and what to change. Implementation is yours; we do not sell execution.</p>
+      </div>
+    </div>
+
+    <div class="report" role="figure" aria-label="Report contents">
+      <div class="report-head">
+        <strong>Report contents</strong>
+        <span>PDF · prepared for [client brand] · sample set and dates stated on every page</span>
+      </div>
+      <ol>
+        <li><span>Scope and methodology<small>Engines measured, dates, languages, locations, sampling approach, known limitations</small></span></li>
+        <li><span>Baseline visibility table<small>Query × engine × presence × position × framing</small></span></li>
+        <li><span>Competitor comparison<small>Same query set, same dates, side by side</small></span></li>
+        <li><span>Cited-source analysis<small>Which domains were quoted, how often, and for which queries</small></span></li>
+        <li><span>Query-level findings<small>Where you appear, where you vanish, and what the difference looks like</small></span></li>
+        <li><span>30-day action list<small>Prioritised, each item tied to a specific finding</small></span></li>
+        <li><span>Appendix: raw sample log<small>Every recorded sample, so you can check our work</small></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WHAT WE DO NOT PROMISE -->
+<section>
+  <div class="wrap narrow">
+    <div class="warn">
+      <h2>What we do not promise</h2>
+      <p>This section is deliberately blunt, because it is the part that decides whether this service is right for you.</p>
+      <ul>
+        <li><strong>We do not guarantee that your brand will appear in, or be cited by, ChatGPT, Perplexity, Gemini, Google AI Overviews, Microsoft Copilot, or any other engine.</strong> We have no control over their models, ranking behaviour or source selection, and neither does anyone else who sells you a "GEO" service.</li>
+        <li><strong>We do not sell rankings, mentions, placements or citations.</strong> There is no slot to buy, and we would not accept money for one.</li>
+        <li><strong>We cannot guarantee that following our recommendations will change any answer.</strong> We can show you what the answers look like on the day we measure, and what they looked like before.</li>
+        <li><strong>We do not promise traffic, leads, revenue or market share.</strong> Those outcomes depend on your product, pricing, content, competitors and market — none of which we control.</li>
+        <li><strong>AI answers are non-deterministic.</strong> The same question can produce different answers for different users, languages, locations, account histories and weeks. A report is a documented sample taken at a stated moment, not a census, and results may not be reproducible exactly.</li>
+        <li><strong>Engines change without notice.</strong> Model updates and interface changes can make measurements from different dates non-comparable, and they are outside our control.</li>
+      </ul>
+      <p class="closer">If you need a guaranteed placement inside AI answers, we are the wrong vendor — and we would rather say that before you pay than after.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRICING -->
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="narrow" style="margin-left:auto;margin-right:auto">
+      <p class="kicker">Pricing</p>
+      <h2>Two ways to buy the audit, one way to keep watching.</h2>
+      <p>Prices are in US dollars. The audit is a one-time purchase; monitoring is a monthly subscription you can cancel at any time.</p>
+    </div>
+
+    <div class="pricing">
+
+      <div class="plan">
+        <span class="tag">Start here</span>
+        <p class="name">Standard audit</p>
+        <p class="desc">One brand, one market or a small set of markets. Enough to see whether you are absent, and why.</p>
+        <p class="price"><span class="amount">US$399</span><span class="unit">one-time</span></p>
+        <p class="bill">Billed once. No subscription.</p>
+        <ul>
+          <li>Up to 15 buyer-intent queries</li>
+          <li>ChatGPT, Perplexity, Gemini</li>
+          <li>Up to 3 competitors, same query set</li>
+          <li>Cited-source gap analysis</li>
+          <li>30-day prioritised action list</li>
+          <li><strong>Delivered in 5 business days</strong></li>
+          <li>One revision within 14 days</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:hello@answerlens.com?subject=Standard%20order">Buy the Standard audit</a>
+      </div>
+
+      <div class="plan featured">
+        <span class="tag">Most detailed</span>
+        <p class="name">Deep audit</p>
+        <p class="desc">For brands selling into several markets and languages, where one market's answer says nothing about another's.</p>
+        <p class="price"><span class="amount">US$899</span><span class="unit">one-time</span></p>
+        <p class="bill">Billed once. No subscription.</p>
+        <ul>
+          <li>Up to 40 queries, multiple languages</li>
+          <li>Adds Google AI Overviews and Microsoft Copilot</li>
+          <li>Up to 6 competitors, same query set</li>
+          <li>Query-level findings and source detail</li>
+          <li>30-day prioritised action list</li>
+          <li>30-minute review call after delivery</li>
+          <li><strong>Delivered in 7 business days</strong></li>
+          <li>One revision within 14 days</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:hello@answerlens.com?subject=Deep%20order">Buy the Deep audit</a>
+      </div>
+
+      <div class="plan">
+        <span class="tag">Recurring</span>
+        <p class="name">Monitoring</p>
+        <p class="desc">Re-run your audit's query set every month, so you see a citation appear — or quietly disappear.</p>
+        <p class="price"><span class="amount">US$249</span><span class="unit">/ month</span></p>
+        <p class="bill">Billed monthly in advance. Cancel anytime.</p>
+        <ul>
+          <li>Same query set re-measured each month</li>
+          <li>Change log versus the previous period</li>
+          <li>New and lost appearances, source shifts</li>
+          <li>Delta summary with brief recommendations</li>
+          <li>Monthly PDF report</li>
+          <li><strong>First report in 5 business days</strong></li>
+          <li>Then monthly, within 5 business days of each anniversary</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:hello@answerlens.com?subject=Monitoring%20subscription">Start monitoring</a>
+      </div>
+
+    </div>
+
+    <p class="pricing-note">
+      Taxes, where applicable, are calculated and collected at checkout by <strong>[PAYMENT_PROVIDER]</strong>, which acts as merchant of record. Card details are handled by [PAYMENT_PROVIDER], never by us.
+      Refunds: full refund if you cancel before work starts; 50% if you cancel after work starts but before delivery; no refund once the report has been delivered, which includes one free revision within 14 days. Monitoring can be cancelled at any time and stops at the end of the current billing period; the current period is not refunded.
+      Full detail in our <a href="refund.html">Refund Policy</a>.
+    </p>
+  </div>
+</section>
+
+<!-- 6. PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="narrow" style="margin-left:auto;margin-right:auto">
+      <p class="kicker">How it runs</p>
+      <h2>From payment to report, four steps.</h2>
+      <p>No meetings are required before the audit. You order, we send the intake form, and work starts when it comes back.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="day">Day 0</div>
+        <h3>You order</h3>
+        <p>Checkout is handled by [PAYMENT_PROVIDER]. Within two business days we email an intake form.</p>
+      </div>
+      <div class="step">
+        <div class="day">Day 1–2</div>
+        <h3>Intake</h3>
+        <p>You send brand names and variants, domains, target markets and languages, competitors, and any queries you want measured. Work starts when this arrives.</p>
+      </div>
+      <div class="step">
+        <div class="day">Day 2–5</div>
+        <h3>Sampling and analysis</h3>
+        <p>We run the query set across the engines over several days, record what appears and what is cited, then compare against competitors and map the source gaps.</p>
+      </div>
+      <div class="step">
+        <div class="day">Day 5 or 7</div>
+        <h3>Delivery</h3>
+        <p>PDF by email or download link. Standard in five business days, Deep in seven. One revision within 14 days of delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="narrow" style="margin-left:auto;margin-right:auto">
+      <p class="kicker">Questions</p>
+      <h2>Frequently asked.</h2>
+      <p>If your question is not here, email <a href="mailto:hello@answerlens.com">hello@answerlens.com</a> — we reply within two business days.</p>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>How do you actually measure it?</summary>
+        <div class="ans"><p>We work from a fixed query set agreed at intake — buyer-intent questions written the way a buyer in your market would write them, in the language of that market. We run each query across the selected engines from consistent locations, across several days rather than a single moment, and record four things per sample: whether your brand appeared, its position within the answer, how it was framed (recommended, mentioned, absent), and which source pages the engine cited.</p><p>Every recorded sample goes into the appendix of the report, so you can check our work rather than take the summary on trust.</p></div>
+      </details>
+
+      <details>
+        <summary>Why does it take five days, and not five minutes?</summary>
+        <div class="ans"><p>Because a single run is a single sample. One run tells you what one account saw at one moment, which is not a measurement — it is an anecdote. Spacing the sampling across several days lets us see which appearances are stable and which are noise, and it lets the competitor comparison run under the same conditions.</p><p>Standard audits are delivered in five business days, Deep audits in seven, counted from the day we receive both payment and a completed intake form.</p></div>
+      </details>
+
+      <details>
+        <summary>Can you guarantee that my brand gets cited?</summary>
+        <div class="ans"><p>No. Nobody can, and any vendor who says otherwise is either guessing or planning to charge you again when it does not happen. We do not control the models, their source selection, or which pages they decide to quote.</p><p>What we can do is document where you stand, which sources are being used instead of you, and what would have to change for you to become a plausible source. Whether that change produces citations is something only time and re-measurement will show — which is what the monitoring subscription exists for.</p></div>
+      </details>
+
+      <details>
+        <summary>How is this different from SEO?</summary>
+        <div class="ans"><p>SEO optimises for ranked links that people click, and it gives you impression and click data to work from. AI answers are synthesised: the model reads sources and writes a recommendation, so there is no ranked list, no impression count, and no click to attribute. You often cannot tell from your analytics whether you were mentioned or ignored.</p><p>The surfaces also differ. AI answers lean on forums, directories, comparison pages, review sites and PDFs far more than on your own product pages. And the answers are non-deterministic, so a ranking position is not a stable number you can track week to week — you need repeated sampling instead.</p><p>This audit measures that layer. It does not replace SEO, and it does not claim that fixing AI visibility will fix organic traffic.</p></div>
+      </details>
+
+      <details>
+        <summary>Which engines and languages do you cover?</summary>
+        <div class="ans"><p>The Standard audit covers ChatGPT, Perplexity and Gemini. The Deep audit adds Google AI Overviews and Microsoft Copilot. The query set is written in the language of the market being measured, and we can cover several languages on the Deep audit.</p><p>Note that answers vary by region, by plan, and by account, so we state the locations and conditions used in the methodology section of every report rather than implying a universal result.</p></div>
+      </details>
+
+      <details>
+        <summary>Will my data or my report be published?</summary>
+        <div class="ans"><p>No. Your query set, your competitor list and your report are confidential to you. We do not name clients publicly, do not use the report as a case study, and do not share it with other clients — including competitors who buy their own audit from us.</p><p>The only exception is anonymised, aggregated learning about methodology that cannot identify you, which is covered in our <a href="privacy.html">Privacy Policy</a>.</p></div>
+      </details>
+
+      <details>
+        <summary>What is your refund policy?</summary>
+        <div class="ans"><p>Full refund if you cancel before work starts. 50% refund if you cancel after work has started but before the report is delivered — and in that case we send you the measurement data gathered so far, so the fee is not paid for nothing. Once the report has been delivered there is no refund, but it includes one free revision within 14 days to fix errors or omissions against the agreed scope.</p><p>Monitoring can be cancelled at any time; it stops at the end of the current billing period, and the current period is not refunded. Full detail is in the <a href="refund.html">Refund Policy</a>.</p></div>
+      </details>
+
+      <details>
+        <summary>What do you need from me, and do I have to give you access?</summary>
+        <div class="ans"><p>You need to send: brand names and variants, domains, the target markets and languages, the competitors you want compared, and any specific queries. That is the intake form.</p><p>You do not need to give us access to your website, analytics, ad accounts or CMS. We measure public answers that engines produce, not your internal data.</p></div>
+      </details>
+
+      <details>
+        <summary>Do you implement the changes you recommend?</summary>
+        <div class="ans"><p>No. The deliverable is a measurement and an action list, not execution. Implementing it — content, comparison pages, directory listings, PR, schema, product pages — is done by your team or your agency, and stays under your control.</p><p>We keep it that way on purpose: whoever measures should not be the same party that gets paid for the changes, otherwise the numbers stop being useful to you.</p></div>
+      </details>
+
+      <details>
+        <summary>What if my brand already appears well in AI answers?</summary>
+        <div class="ans"><p>Then the audit documents where, how often, in what role, and against which queries — which is usually more useful than it sounds, because almost nobody has a baseline they can defend internally.</p><p>It also tells you what you are exposed to. Losing a citation is silent: there is no alert, no ranking drop in a tool, no traffic dip you can attribute. The monitoring subscription exists because visibility disappears without notifying you.</p></div>
+      </details>
+
+      <details>
+        <summary>I checked ChatGPT myself and it looked different from your report. Why?</summary>
+        <div class="ans"><p>That is expected, and it is the nature of the system rather than an error. Answers depend on the account, the location, the language, the phrasing of the question, the plan, and the day. Your session is one sample; the report is a documented set of samples with its conditions stated.</p><p>If you believe the report is wrong in a factual sense — the wrong domain measured, a query missing, a competitor left out — tell us within 14 days and we fix it under the included revision.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CLOSING -->
+<section class="closing">
+  <div class="wrap narrow" style="margin-left:auto;margin-right:auto">
+    <h2>Know where you stand before your buyer asks.</h2>
+    <p>Five business days, a fixed price, and a report you can check line by line — including the raw samples behind every number.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">See pricing</a>
+      <a class="btn btn-ghost" href="mailto:hello@answerlens.com?subject=Question%20about%20the%20AI%20visibility%20audit">Ask a question</a>
+    </div>
+    <p class="fine">Questions about scope before you buy are welcome. We would rather answer them now than refund later.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <p class="legal">
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:hello@answerlens.com">hello@answerlens.com</a>
+      </p>
+      <p class="legal"><a href="#top">Back to top</a></p>
+    </div>
+    <p class="copy">© 2026 AnswerLens. All rights reserved. AnswerLens is an independent service and is not affiliated with, endorsed by, or sponsored by OpenAI, Perplexity, Google, Microsoft or any other AI provider named on this page.</p>
+  </div>
+</footer>
+
+</body>
+</html>
